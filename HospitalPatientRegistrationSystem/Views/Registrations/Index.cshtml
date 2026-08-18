@@ -1,0 +1,36 @@
+@model IEnumerable<HospitalPatientRegistrationSystem.Models.Registration>
+
+@{
+    ViewData["Title"] = "Registration & Services";
+}
+
+<div class="container mt-4">
+    <h2>Registration & Services List</h2>
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Add New Service/Registration</a>
+    </p>
+
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient Name</th>
+                <th>Service Name</th>
+                <th>Consultation Fee</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@item.Patient?.PatientName</td>
+                <td>@item.ServiceName</td>
+                <td>@item.ConsultationFee</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.RegistrationID" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.RegistrationID" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

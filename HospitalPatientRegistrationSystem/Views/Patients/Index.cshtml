@@ -1,0 +1,74 @@
+@model IEnumerable<HospitalPatientRegistrationSystem.Models.Patient>
+
+@{
+    ViewData["Title"] = "Patients List";
+}
+
+<div class="container mt-4">
+    <h2>Patients List</h2>
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Register New Patient</a>
+    </p>
+
+    <!-- Search / Filter Form -->
+    <div class="card mb-4 p-3">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-auto">
+                <label for="searchAction" class="form-label">Filter Options</label>
+                <select name="searchAction" id="searchAction" class="form-select">
+                    <option value="">-- Select Filter --</option>
+                    <option value="SearchByID" selected="@(ViewBag.SearchAction == "SearchByID")">Search By ID</option>
+                    <option value="SearchByName" selected="@(ViewBag.SearchAction == "SearchByName")">Search By Name</option>
+                    <option value="AdmittedPatients" selected="@(ViewBag.SearchAction == "AdmittedPatients")">Admitted Patients</option>
+                    <option value="CriticalPriority" selected="@(ViewBag.SearchAction == "CriticalPriority")">Priority: Critical</option>
+                    <option value="HighestFee" selected="@(ViewBag.SearchAction == "HighestFee")">Highest Total Fee (Top 1)</option>
+                    <option value="SortByTotalFee" selected="@(ViewBag.SearchAction == "SortByTotalFee")">Sort By Total Fee (Desc)</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <label for="searchKeyword" class="form-label">Keyword (ID/Name)</label>
+                <input type="text" name="searchKeyword" id="searchKeyword" value="@ViewBag.SearchKeyword" class="form-control" />
+            </div>
+            <div class="col-auto">
+                <button type="submit" class="btn btn-success">Search / Filter</button>
+                <a asp-action="Index" class="btn btn-secondary">Clear</a>
+            </div>
+        </form>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+                <th>Total Fee</th>
+                <th>Avg Fee</th>
+                <th>Priority</th>
+                <th>Admitted?</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var item in Model) {
+            <tr>
+                <td>@item.PatientID</td>
+                <td>@item.PatientName</td>
+                <td>@item.Department?.DepartmentName</td>
+                <td>@item.TotalFee</td>
+                <td>@item.AverageFee</td>
+                <td>
+                    <span class="badge bg-@(item.Priority == "Critical" ? "danger" : item.Priority == "High" ? "warning" : "info")">
+                        @item.Priority
+                    </span>
+                </td>
+                <td>@(item.IsAdmitted == true ? "Yes" : "No")</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.PatientID" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.PatientID" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
